@@ -1,0 +1,48 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test-airbnb:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install Airbnb dependencies
+        run: |
+          cd airbnb
+          pip install -r requirements.txt
+
+      - name: Run Airbnb tests
+        run: |
+          cd airbnb
+          pytest tests/ -v --junitxml=pytest_report.xml
+
+  test-covid19:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install COVID dependencies
+        run: |
+          cd covid19
+          pip install -r requirements.txt
+
+      - name: Run COVID tests
+        run: |
+          cd covid19
+          pytest tests/ -v --junitxml=pytest_report.xml
